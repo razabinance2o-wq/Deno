@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Minahil</title>
+
+<!-- Premium Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: radial-gradient(circle at top, #1c2045, #080a1a);
+    color:#fff;
+    font-family:'Montserrat', sans-serif;
+    overflow:hidden;
+}
+
+/* Main container */
+.scene{
+    text-align:center;
+    padding:20px;
+}
+
+/* Cake */
+.cake{
+    font-size:120px;
+    cursor:pointer;
+    position:relative;
+    display:inline-block;
+    transition:transform 0.3s ease;
+}
+.cake:hover{
+    transform:scale(1.05);
+}
+
+/* Knife */
+.knife{
+    font-size:70px;
+    position:absolute;
+    top:-90px;
+    left:50%;
+    transform:translateX(-50%) rotate(-35deg);
+    opacity:0;
+    transition:all 0.8s ease;
+}
+
+/* Slice */
+.slice{
+    font-size:120px;
+    position:absolute;
+    left:0;
+    top:0;
+    opacity:0;
+    transform:translateX(0);
+    transition:all 1s ease;
+}
+
+/* Cutting animation */
+.cut .knife{
+    opacity:1;
+    top:25px;
+    transform:translateX(-50%) rotate(0deg);
+}
+.cut .slice{
+    opacity:1;
+    transform:translateX(95px);
+}
+
+/* Title */
+.title{
+    margin-top:30px;
+    font-family:'Great Vibes', cursive;
+    font-size:48px;
+    letter-spacing:2px;
+}
+
+/* Subtitle */
+.sub{
+    margin-top:10px;
+    font-size:16px;
+    opacity:0.85;
+}
+
+/* Wishes */
+.wishes{
+    margin-top:20px;
+}
+
+.wish{
+    font-size:21px;
+    margin-top:12px;
+    opacity:0;
+    animation:fadeUp 1.5s forwards;
+}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(15px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* Floating sparkles */
+.sparkle{
+    position:fixed;
+    font-size:18px;
+    animation:float 3s linear infinite;
+}
+
+@keyframes float{
+    from{transform:translateY(100vh); opacity:1;}
+    to{transform:translateY(-10vh); opacity:0;}
+}
+
+/* Fireworks */
+.firework{
+    position:fixed;
+    font-size:24px;
+    animation:explode 1.2s ease-out forwards;
+}
+
+@keyframes explode{
+    from{transform:scale(0); opacity:1;}
+    to{transform:scale(2.5); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+    <div class="cake" id="cake">
+        🎂
+        <div class="knife">🔪</div>
+        <div class="slice">🍰</div>
+    </div>
+
+    <div class="title">Happy Birthday Minahil</div>
+    <div class="sub" id="hint">Tap the cake to cut the first slice ✨</div>
+
+    <div class="wishes" id="wishes"></div>
+</div>
+
+<script>
+const cake = document.getElementById("cake");
+const wishesBox = document.getElementById("wishes");
+const hint = document.getElementById("hint");
+
+/* Floating sparkles */
+setInterval(()=>{
+    const s=document.createElement("div");
+    s.className="sparkle";
+    s.innerText=["✨","💖","🎉","⭐"][Math.floor(Math.random()*4)];
+    s.style.left=Math.random()*100+"vw";
+    s.style.animationDuration=(2+Math.random()*2)+"s";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),3000);
+},400);
+
+/* Fireworks */
+function firework(){
+    const f=document.createElement("div");
+    f.className="firework";
+    f.innerText=["🎆","🎇","✨"][Math.floor(Math.random()*3)];
+    f.style.left=Math.random()*100+"vw";
+    f.style.top=Math.random()*60+"vh";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1200);
+}
+
+/* Birthday wishes */
+const wishes=[
+    "🎉 May your life sparkle brighter than fireworks",
+    "💖 May Allah bless you with endless happiness",
+    "✨ May all your dreams come true",
+    "🎂 Stay joyful, loved, and always smiling"
+];
+
+function showWishes(){
+    wishes.forEach((text,i)=>{
+        setTimeout(()=>{
+            const w=document.createElement("div");
+            w.className="wish";
+            w.innerText=text;
+            wishesBox.appendChild(w);
+        }, i*1500);
+    });
+}
+
+/* Cake click event */
+cake.addEventListener("click",()=>{
+    cake.classList.add("cut");
+    hint.style.display="none";
+
+    const fw=setInterval(firework,300);
+    setTimeout(()=>clearInterval(fw),3500);
+
+    showWishes();
+});
+</script>
+
+</body>
+</html>
